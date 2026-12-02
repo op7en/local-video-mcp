@@ -1,5 +1,8 @@
 # Local Video MCP
 
+[![CI](https://github.com/op7en/local-video-mcp/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/op7en/local-video-mcp/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Local Video MCP is a Python MCP server that lets a desktop client inspect local video and audio over stdio. It returns metadata and frames, samples scenes and audio activity, and runs longer indexing or transcription jobs in background processes. Source media stays on the machine. A client can still send returned text or images to its configured model provider.
 
 ## Architecture
