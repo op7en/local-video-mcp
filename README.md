@@ -52,11 +52,19 @@ The server handles bounded requests and leaves long operations to workers. SQLit
 
 Use Windows 11, 64-bit Python 3.13, and a local FFmpeg distribution with both `ffmpeg.exe` and `ffprobe.exe` on PATH. The test fixtures also require the `libx264` encoder. Allow disk space for dependencies, models and generated artifacts. The project uses the Python MCP SDK, SQLite, FFmpeg, Pillow, psutil, NumPy and local Whisper. Other operating systems have no verified support in this release.
 
+Download a Windows build from the [FFmpeg builds page](https://www.gyan.dev/ffmpeg/builds/). Extract it, add its `bin` directory to your user PATH, and open a new PowerShell window. Verify that the binaries and test encoder are available.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+ffmpeg -hide_banner -encoders | Select-String libx264
+```
+
 From PowerShell, in the repository root:
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements.txt
 ffmpeg -version
 ffprobe -version
 $env:VIDEO_MCP_ALLOWED_ROOTS = 'C:\path\to\media'
@@ -96,12 +104,14 @@ Example MCP client configuration:
 
 See `video_mcp/config.py` for the complete environment list and defaults. Prefer a dedicated input directory with permissions that prevent other users or processes from replacing files during analysis. Path checks reject UNC, Windows device paths, alternate data streams, symlinks and junctions. FFmpeg inputs are restricted to the file protocol and listed container formats. Native decoders run with the server account's OS permissions. Use OS isolation for untrusted media or directories writable by an adversary.
 
+See [SECURITY.md](SECURITY.md) for the trust model and vulnerability reporting.
+
 The cache can contain sensitive generated images and transcripts. Keep it private. Whisper model acquisition may require a network connection the first time a model is used. FFmpeg executables and model weights are installed separately.
 
 ## Tests
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-dev.txt
 $env:VIDEO_MCP_CACHE_DIR = '.tmp/test-runtime-cache'
 .\.venv\Scripts\python.exe -m pytest
 ```
@@ -114,4 +124,4 @@ Scene changes are sampled. Audio activity is approximate and does not identify s
 
 ## Licensing and acknowledgments
 
-The project license is pending. FFmpeg, the Python MCP SDK, OpenAI Whisper, faster-whisper, PyTorch, Pillow, NumPy, psutil and optional DeepFilterNet are separate projects governed by their respective licenses.
+The original project code is licensed under the [MIT License](LICENSE). FFmpeg, the Python MCP SDK, OpenAI Whisper, faster-whisper, PyTorch, Pillow, NumPy, psutil and optional DeepFilterNet are separate projects governed by their respective licenses.
