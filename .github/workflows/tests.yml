@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: windows-2025
+    env:
+      VIDEO_MCP_CACHE_DIR: .tmp/test-runtime-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: choco install ffmpeg --yes --no-progress
+      - run: ffmpeg -version
+      - run: python -m venv .venv
+      - run: .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+      - run: .\.venv\Scripts\python.exe -m pytest
